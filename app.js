@@ -106,7 +106,9 @@
     if (fit && state.filtered.length) {
       const b = L.latLngBounds(state.filtered.map((p) => [p.lat, p.lng]));
       const mobile = window.matchMedia("(max-width: 760px)").matches;
-      const sheet = mobile ? $("panel").getBoundingClientRect().height : 0;
+      // 휴대폰: 결과가 보이도록 목록을 기본 크기(46%)로 되돌린 뒤 그만큼 비워 두고 맞춘다
+      if (mobile) setSheet("");
+      const sheet = mobile ? window.innerHeight * 0.46 : 0;
       map.fitBounds(b, { maxZoom: 15, paddingTopLeft: [20, 20], paddingBottomRight: [20, sheet + 20] });
     } else if (fit && !state.filtered.length) {
       toast("조건에 맞는 주차장이 없어요");
