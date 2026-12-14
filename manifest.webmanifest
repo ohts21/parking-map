@@ -1,0 +1,10 @@
+{
+  "name": "무료주차 지도",
+  "short_name": "무료주차",
+  "description": "전국 무료 공영주차장 지도",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

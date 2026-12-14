@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>무료주차 지도 · 전국 무료 공영주차장</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="panel" class="panel">
+      <div class="grab" id="grab" aria-hidden="true"></div>
+      <header class="brand">
+        <div class="logo">P</div>
+        <div>
+          <h1>무료주차 지도</h1>
+          <p class="sub">전국 무료 공영주차장 <b id="total">–</b>곳</p>
+        </div>
+      </header>
+
+      <div class="search">
+        <input id="q" type="search" placeholder="주차장 이름, 주소 검색 (예: 해운대, 강릉시)" autocomplete="off" />
+      </div>
+
+      <div class="filters">
+        <select id="region" aria-label="시·도">
+          <option value="">전국</option>
+        </select>
+        <div class="chips" id="types" role="group" aria-label="주차장 유형">
+          <button class="chip on" data-type="노외">노외</button>
+          <button class="chip on" data-type="노상">노상</button>
+          <button class="chip on" data-type="부설">부설</button>
+        </div>
+        <label class="toggle"><input type="checkbox" id="only24" /> 24시간</label>
+        <label class="toggle"><input type="checkbox" id="onlyDis" /> 장애인구역</label>
+      </div>
+
+      <div class="listhead">
+        <span id="listTitle">지도 화면 안의 주차장</span>
+        <span id="listCount" class="muted"></span>
+      </div>
+      <ol id="list" class="list"></ol>
+
+      <footer class="foot">
+        자료: 공공데이터포털 전국주차장정보표준데이터 (<span id="built"></span> 기준).
+        현장 요금·운영 여부는 바뀔 수 있으니 안내판을 꼭 확인하세요.
+      </footer>
+    </aside>
+
+    <main id="map" aria-label="지도"></main>
+
+    <button id="locate" class="fab" title="내 위치" aria-label="내 위치로 이동">
+      <svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="3.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+    <div id="toast" class="toast" role="status"></div>
+    <div id="loading" class="loading">주차장 정보를 불러오는 중…</div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
